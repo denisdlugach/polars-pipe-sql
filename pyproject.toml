@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "polars-pipe-sql"
+version = "0.1.0"
+description = "Pipe syntax (|>) for Polars SQL"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["polars>=2.2.0"]
+keywords = ["polars", "sql", "pipe-syntax", "dataframe"]
+
+[project.urls]
+Repository = "https://github.com/denisdlugach/polars-pipe-sql"
+
+[dependency-groups]
+dev = ["pytest"]
