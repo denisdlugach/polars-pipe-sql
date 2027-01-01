@@ -100,3 +100,7 @@ Query parameters are not supported.
 pip install -e . pytest
 pytest
 ```
+
+## License
+
+[MIT](LICENSE)

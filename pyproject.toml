@@ -7,6 +7,8 @@ name = "polars-pipe-sql"
 version = "0.1.0"
 description = "Pipe syntax (|>) for Polars SQL"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["polars>=2.2.0"]
 keywords = ["polars", "sql", "pipe-syntax", "dataframe"]
