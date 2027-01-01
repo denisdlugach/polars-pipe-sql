@@ -1,5 +1,7 @@
 # polars-pipe-sql
 
+[![Tests](https://github.com/denisdlugach/polars-pipe-sql/actions/workflows/tests.yml/badge.svg)](https://github.com/denisdlugach/polars-pipe-sql/actions/workflows/tests.yml)
+
 Pipe syntax (`|>`) for [Polars](https://pola.rs) SQL.
 
 ```python

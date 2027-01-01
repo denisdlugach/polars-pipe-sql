@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # weekly, to catch new Polars releases that break something
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}, Polars ${{ matrix.polars }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        polars: [latest]
+        include:
+          - python: "3.11"
+            polars: "2.2.0" # the oldest supported version; keep in step with pyproject.toml
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: pip install . pytest ${{ matrix.polars != 'latest' && format('polars=={0}', matrix.polars) || '' }}
+      - name: Show Polars version
+        run: python -c "import polars; print(polars.__version__)"
+      - name: Test
+        run: pytest
