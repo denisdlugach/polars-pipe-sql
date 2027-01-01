@@ -4,6 +4,8 @@
 
 Pipe syntax (`|>`) for [Polars](https://pola.rs) SQL.
 
+This is an unofficial package. It is not affiliated with or endorsed by Polars or Google.
+
 ```python
 import polars as pl
 import polars_pipe_sql  # adds pl.pipe_sql, df.pipe_sql and lf.pipe_sql
