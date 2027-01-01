@@ -78,21 +78,45 @@ from polars_pipe_sql import pipe_sql
 | `WHERE`, `ORDER BY`, `LIMIT [OFFSET]` | |
 | `SELECT [DISTINCT]`, `DISTINCT` | |
 | `EXTEND expr AS name` | Adds columns. Use `SET` to replace one. |
-| `SET col = expr`, `DROP col`, `RENAME old AS new` | A column that doesn't exist is an error. |
+| `SET col = expr`, `DROP col`, `RENAME old [AS] new` | A column that doesn't exist is an error. |
 | `AGGREGATE ... [GROUP BY ...]` | Grouping columns come first. Keys can have aliases. |
 | `[INNER \| LEFT \| ...] JOIN` | |
-| `UNION`, `INTERSECT`, `EXCEPT` | Put the other query in parentheses. |
+| `UNION`, `INTERSECT`, `EXCEPT` | Takes one or more queries: `UNION ALL (q1), (q2)`. |
+| `WITH name AS (...)` | Names a query for later steps. |
 | `PIVOT`, `UNPIVOT` | `PIVOT` needs a literal list of values. |
 | `AS name` | Names the current table for later steps. |
 
-## Limits
+`AGGREGATE` can also sort. Use `GROUP AND ORDER BY`, or put `ASC` or `DESC` on a grouping
+column or an aggregate. It accepts `ROLLUP`, `CUBE` and `GROUPING SETS` of plain columns.
+
+```python
+sales.pipe_sql("|> AGGREGATE SUM(amount) AS total DESC GROUP BY region")
+```
+
+Subqueries and `WITH` queries can use pipes too:
+
+```python
+sales.pipe_sql("""
+    |> WHERE amount > (FROM self |> AGGREGATE AVG(amount) AS a)
+    |> JOIN (FROM regions |> WHERE manager <> 'Ana') AS r USING (region)
+    |> SELECT manager, amount
+""", regions=regions)
+```
+
+## Differences from GoogleSQL
+
+Expressions are Polars SQL, so its functions, types and defaults apply. For example,
+NULLs sort last in ascending order, where GoogleSQL sorts them first.
 
 These raise an error:
 
-- Pipes inside subqueries or CTEs. A pipe query can start with an ordinary `WITH`.
+- `CALL`, `TABLESAMPLE`, `MATCH_RECOGNIZE`, `WINDOW`, `RECURSIVE UNION`, `ASSERT`,
+  `DESCRIBE`, `IF`, `FORK`, `TEE`, `FINISH`, `CREATE TABLE`, `INSERT` and `EXPORT DATA`.
+- `table.column` after a step has changed that column. In GoogleSQL it means the original
+  value, which is no longer available. Use the plain column name, or `|> AS name` first.
 - `table.column` for a joined table in a later step. Use the plain column name.
-- `GROUP BY` with positions, `ALL`, `ROLLUP`, `CUBE` or `GROUPING SETS`.
-- `TABLESAMPLE`, `CALL` and `GROUP AND ORDER BY`.
+- A pipe subquery that refers to the outer query's columns. Use a `SELECT` subquery.
+- `WITH RECURSIVE`, and `GROUP BY` with positions, `ALL` or a tuple.
 
 Query parameters are not supported.
 
