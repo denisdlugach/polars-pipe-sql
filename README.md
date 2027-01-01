@@ -127,6 +127,9 @@ pip install -e . pytest
 pytest
 ```
 
+To release, raise `version` in `pyproject.toml` and publish a GitHub release with the
+matching tag, such as `v0.1.0`. GitHub Actions then tests, builds and uploads it to PyPI.
+
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/denisdlugach/polars-pipe-sql/blob/main/LICENSE)
