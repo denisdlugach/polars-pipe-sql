@@ -42,7 +42,7 @@ queries stay lazy, and filters and column selections still reach the scan.
 ## Install
 
 ```
-pip install git+https://github.com/denisdlugach/polars-pipe-sql
+pip install polars-pipe-sql
 ```
 
 It needs Python 3.11 and Polars 2.2.0, or later. Earlier versions lack some of the SQL it relies on.
